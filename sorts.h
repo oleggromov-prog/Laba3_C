@@ -1,5 +1,5 @@
-#ifndef sorts.h
-#define sorts.h
+#ifndef sorts_h
+#define sorts_h
 
 #include "stack.h"
 

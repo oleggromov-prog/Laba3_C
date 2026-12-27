@@ -21,6 +21,7 @@ int pop(stack* s, double* value) {
     if (s->top == NULL) {
         return 0;
     }
+
     node *n = s->top;
     if (value != NULL) {
         *value = n->data;
@@ -39,9 +40,11 @@ void copy_stack(stack* s, stack* copied_s) {
     stack temp_s;
     create_stack(&temp_s);
     double value;
+
     while (pop(s, &value)) {
         push(&temp_s, value);
     }
+    
     while (pop(&temp_s, &value)) {
         push(s, value);
         push(copied_s, value);
