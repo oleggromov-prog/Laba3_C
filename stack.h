@@ -10,10 +10,10 @@ typedef struct {
     node* top;
 } stack;
 
-void create_stack(stack* s);
-void push(stack*, double value);
-int pop(stack* s, double *value);
-void clean_stack(stack* s);
-void copy_stack(stack* s, stack* new_s);
+void create_stack(stack *s);
+void push(stack *s, double value);
+int pop(stack *s, double *value);
+void clean_stack(stack *s);
+void copy_stack(stack *s, stack* new_s);
 
 #endif

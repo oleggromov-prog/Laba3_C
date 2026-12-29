@@ -19,9 +19,3 @@ laba3: main.o stack.o sorts.o file.o
 
 clean:
 	rm -f laba3.exe *.o
-
-install:
-	install ./laba3.exe /usr/local/bin
-
-uninstall:
-	rm -f /usr/local/bin/laba3.exe

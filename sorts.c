@@ -1,6 +1,6 @@
 #include "sorts.h"
 
-void insertion_sort(stack* s) {
+void insertion_sort(stack *s) {
     stack sorted_stack;
     create_stack(&sorted_stack);
     double current_value;
@@ -24,7 +24,7 @@ void insertion_sort(stack* s) {
     }
 }
 
-void merge_sort_stacks(stack* left_stack, stack* right_stack, stack* result_stack) {
+void merge_sort_stacks(stack *left_stack, stack *right_stack, stack *result_stack) {
     stack temp_stack;
     create_stack(&temp_stack);
     double left_value, right_value, moved_value;
@@ -63,7 +63,7 @@ void merge_sort_stacks(stack* left_stack, stack* right_stack, stack* result_stac
     }
 }
 
-void merge_sort(stack* s) {
+void merge_sort(stack *s) {
     double first_value, second_value;
 
     if (pop(s, &first_value) == 0) {

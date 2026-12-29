@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
-int write_lines_in_file(char* file_name, stack* orig_stack, stack* sorted_stack) {
+int write_lines_in_file(char *file_name, stack *orig_stack, stack *sorted_stack) {
     stack temp_s;
     create_stack(&temp_s);
     double value;
@@ -44,7 +44,7 @@ int write_lines_in_file(char* file_name, stack* orig_stack, stack* sorted_stack)
     return 1;
 }
 
-int print_line_from_file(char* file_name, FILE* output_stream) {
+int print_line_from_file(char *file_name, FILE *output_stream) {
     FILE* f = fopen(file_name, "r");
     if (f == NULL) {
         return 0;
@@ -63,8 +63,8 @@ int print_line_from_file(char* file_name, FILE* output_stream) {
     return 1;
 }
 
-int load_stack_from_file(char* file_name, stack* s) {
-    FILE* f = fopen(file_name, "r");
+int load_stack_from_file(char *file_name, stack *s) {
+    FILE *f = fopen(file_name, "r");
     if (f == NULL) {
         return -1;
     }

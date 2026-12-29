@@ -1,11 +1,11 @@
 #include "stack.h"
 #include <stdlib.h>
 
-void create_stack(stack* s) {
+void create_stack(stack *s) {
     s->top = NULL;
 }
 
-void push(stack* s, double value) {
+void push(stack *s, double value) {
     node *new_node = (node*)malloc(sizeof(node));
 
     if (new_node == NULL) {
@@ -17,7 +17,7 @@ void push(stack* s, double value) {
     s->top = new_node;
 }
 
-int pop(stack* s, double* value) {
+int pop(stack *s, double *value) {
     if (s->top == NULL) {
         return 0;
     }
@@ -31,12 +31,12 @@ int pop(stack* s, double* value) {
     return 1;
 }
 
-void clean_stack(stack* s) {
+void clean_stack(stack *s) {
     double trash;
     while(pop(s, &trash));
 }
 
-void copy_stack(stack* s, stack* copied_s) {
+void copy_stack(stack *s, stack *copied_s) {
     stack temp_s;
     create_stack(&temp_s);
     double value;

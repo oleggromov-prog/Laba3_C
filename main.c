@@ -5,7 +5,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <float.h>
 #include <errno.h>
 #include <time.h>
 #include <locale.h>
@@ -36,7 +35,7 @@ int end_program() {
     return 0;
 }
 
-int read_stack_from_console(stack* s) {
+int read_stack_from_console(stack *s) {
     char* line = NULL;
     size_t capacity = 0;
     size_t length = 0;
@@ -95,28 +94,28 @@ int read_stack_from_console(stack* s) {
     clean_stack(s);
 
     int count = 0;
-    char* ptr = line;
+    char* pos = line;
 
-    while (*ptr != '\0') {
-        while (*ptr == ' ' || *ptr == '\t') {
-            ptr++;
+    while (*pos != '\0') {
+        while (*pos == ' ' || *pos == '\t') {
+            pos++;
         }
-        if (*ptr == '\0') {
+        if (*pos == '\0') {
             break;
         }
 
-        char* endptr = NULL;
+        char* endpos = NULL;
         errno = 0;
-        double value = strtod(ptr, &endptr);
+        double value = strtod(pos, &endpos);
 
-        if (endptr == ptr) {
+        if (endpos == pos) {
             printf("Ошибка! Введен недопустимый символ\n");
             clean_stack(s);
             free(line);
             return 0;
         }
 
-        if (*endptr != ' ' && *endptr != '\t' && *endptr != '\0') {
+        if (*endpos != ' ' && *endpos != '\t' && *endpos != '\0') {
             printf("Ошибка! Некорректная запись строки\n");
             clean_stack(s);
             free(line);
@@ -132,7 +131,7 @@ int read_stack_from_console(stack* s) {
 
         push(s, value);
         count++;
-        ptr = endptr;
+        pos = endpos;
     }
 
     free(line);
@@ -145,7 +144,7 @@ int read_stack_from_console(stack* s) {
     return count;
 }
 
-void print_and_restore_stack(stack* s) {
+void print_and_restore_stack(stack *s) {
     stack temp_s;
     create_stack(&temp_s);
     double value;
@@ -162,7 +161,7 @@ void print_and_restore_stack(stack* s) {
     }
 }
 
-void run_interactive(char* file_name) {
+void run_interactive(char *file_name) {
     stack orig_stack;
     stack ins_stack;
     stack mrg_stack;
@@ -188,16 +187,6 @@ void run_interactive(char* file_name) {
     copy_stack(&orig_stack, &ins_stack);
     copy_stack(&orig_stack, &mrg_stack);
 
-    clock_t start_ins = clock();
-    insertion_sort(&ins_stack);
-    clock_t end_ins = clock();
-    double time_ins = (double)(end_ins - start_ins) / CLOCKS_PER_SEC;
-
-    clock_t start_mrg = clock();
-    merge_sort(&mrg_stack);
-    clock_t end_mrg = clock();
-    double time_mrg = (double)(end_mrg - start_mrg) / CLOCKS_PER_SEC;
-
     printf("\n");
     printf("Отсортированный ряд (Прямое включение):");
     printf("\n");
@@ -209,8 +198,7 @@ void run_interactive(char* file_name) {
 
     printf("\n");
     printf("Количество элементов: %d\n", count);
-    printf("Время (Прямое включение): %.6f сек\n", time_ins);
-    printf("Время (Слияние): %.6f сек\n", time_mrg);
+
 
     if (write_lines_in_file(file_name, &orig_stack, &ins_stack)) {
         printf("Исходный и отсортированный ряды сохранены в файл '%s'\n", file_name);
@@ -223,24 +211,24 @@ void run_interactive(char* file_name) {
     clean_stack(&mrg_stack);
 }
 
-void run_benchmark(char* test_file) {
-    stack base_stack;
+void run_benchmark(char *test_file) {
+    stack orig_stack;
     stack ins_stack;
     stack mrg_stack;
 
-    create_stack(&base_stack);
+    create_stack(&orig_stack);
     create_stack(&ins_stack);
     create_stack(&mrg_stack);
 
-    int n = load_stack_from_file(test_file, &base_stack);
+    int n = load_stack_from_file(test_file, &orig_stack);
 
     if (n <= 0) {
         printf("Ошибка! Файл не найден\n");
         return;
     }
 
-    copy_stack(&base_stack, &ins_stack);
-    copy_stack(&base_stack, &mrg_stack);
+    copy_stack(&orig_stack, &ins_stack);
+    copy_stack(&orig_stack, &mrg_stack);
 
     clock_t start_ins = clock();
     insertion_sort(&ins_stack);
@@ -256,16 +244,16 @@ void run_benchmark(char* test_file) {
     printf("Время (Прямое включение): %.6f сек\n", time_ins);
     printf("Время (Слияние): %.6f сек\n", time_mrg);
 
-    clean_stack(&base_stack);
+    clean_stack(&orig_stack);
     clean_stack(&ins_stack);
     clean_stack(&mrg_stack);
 }
 
-int main(int argc, char* argv[]) {
+int main(int argc, char *argv[]) {
     setlocale(LC_ALL, "Russian");
     setlocale(LC_NUMERIC, "C");
 
-    char default_file[] = "result.txt";
+    char file_for_save[] = "result.txt";
 
     printf("Доступные режимы запуска:\n");
     printf("laba3.exe - интерактивный ввод ряда\n");
@@ -296,7 +284,7 @@ int main(int argc, char* argv[]) {
     if (argc == 1) {
         int repeat;
         while (1) {
-            run_interactive(default_file);
+            run_interactive(file_for_save);
 
             repeat = end_program();
             if (repeat == 1) {
