@@ -3,7 +3,7 @@
 
 #include "stack.h"
 
-void insertion_sort(stack *s);
-void merge_sort(stack *s);
+void insertion_sort(stack*);
+void merge_sort(stack*);
 
 #endif
